@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#070d19">
 <title>صوت الملعب — تحميل التطبيق</title>
-<meta name="description" content="صوت الملعب: مباريات اليوم ونتائج أمس وترتيب الفرق بالعربي. تطبيق أندرويد مجاني، ونسخة تعمل من المتصفح.">
+<meta id="metaDesc" name="description" content="صوت الملعب: مباريات اليوم ونتائج أمس وترتيب الفرق بالعربي. تطبيق أندرويد مجاني، ونسخة تعمل من المتصفح.">
 <link rel="stylesheet" href="../assets/fonts/fonts.css">
 <link rel="icon" href="../assets/icons/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="../assets/icons/icon-32.png">
@@ -37,18 +37,28 @@ img{display:block}
 #wrap{max-width:560px;margin:0 auto;padding:0 0 44px}
 @media (min-width:600px){#wrap{box-shadow:0 0 0 1px var(--line),0 0 60px rgba(0,0,0,.55);min-height:100vh}}
 
+/* language switch */
+.langbar{display:flex;direction:ltr;justify-content:flex-end;padding:calc(12px + env(safe-area-inset-top)) 22px 0}
+.lang{display:flex;gap:2px;padding:2px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.03)}
+.lang button{
+  font-family:inherit;font-size:11.5px;font-weight:700;letter-spacing:.3px;
+  color:var(--muted);background:none;border:0;border-radius:999px;padding:4px 10px;cursor:pointer;
+}
+.lang button[aria-pressed="true"]{color:var(--gold);background:var(--gold-dim)}
+
 /* hero */
-.hero{padding:calc(26px + env(safe-area-inset-top)) 22px 22px;text-align:center}
+.hero{padding:14px 22px 22px;text-align:center}
 .kicker{font-size:11.5px;letter-spacing:.4px;color:var(--gold);font-weight:700;margin:0 0 14px}
 .logo{width:112px;height:112px;border-radius:26px;margin:0 auto 14px;box-shadow:0 18px 44px rgba(0,0,0,.55),0 0 0 1px var(--line)}
-.hero h1{margin:0;font-size:27px;font-weight:800;letter-spacing:0}
+.hero h1{margin:0;font-size:27px;font-weight:800;letter-spacing:0;line-height:1.25}
+.hero h1 small{font-size:15px;font-weight:600;color:var(--muted);margin-inline-start:9px;white-space:nowrap}
 .tag{margin:7px 0 0;font-size:15px;font-weight:600;color:var(--gold)}
-.desc{margin:10px auto 0;max-width:360px;color:var(--muted);font-size:13.5px;line-height:1.75}
+.desc{margin:10px auto 0;max-width:370px;color:var(--muted);font-size:13.5px;line-height:1.75}
 .badges{display:flex;gap:7px;justify-content:center;flex-wrap:wrap;margin:14px 0 0}
 .badge{font-size:11px;color:var(--body);background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:999px;padding:4px 11px}
 
 /* download */
-.dl{margin:20px 22px 0;padding:18px 16px 16px;background:var(--card2);border-radius:20px;box-shadow:inset 0 0 0 1px var(--line)}
+.dl{margin-inline:22px;padding:18px 16px 16px;background:var(--card2);border-radius:20px;box-shadow:inset 0 0 0 1px var(--line)}
 .btn{
   display:flex;align-items:center;justify-content:center;gap:9px;height:52px;border-radius:14px;
   font-size:16px;font-weight:800;text-decoration:none;
@@ -67,10 +77,11 @@ img{display:block}
 
 /* gallery */
 .sec h2{margin:30px 22px 12px;font-size:15px;font-weight:800;display:flex;align-items:center;gap:8px}
-.sec h2::before{content:"";width:3px;height:16px;border-radius:2px;background:var(--gold);display:block}
+.sec h2::before{content:"";width:3px;height:16px;border-radius:2px;background:var(--gold);display:block;flex:0 0 auto}
 .rail{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 22px 14px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
 .rail::-webkit-scrollbar{display:none}
 .shot{flex:0 0 auto;width:min(88vw,360px);scroll-snap-align:center;margin:0}
+.cap{margin:0 2px 9px;font-size:12.5px;font-weight:700;color:var(--body);text-align:center;line-height:1.5}
 .shot img{width:100%;height:auto;border-radius:18px;box-shadow:0 14px 34px rgba(0,0,0,.45)}
 .hint{margin:0 22px;font-size:11.5px;color:var(--muted)}
 
@@ -78,9 +89,9 @@ img{display:block}
 .card{margin:14px 22px 0;padding:16px;background:var(--card2);border-radius:18px;box-shadow:inset 0 0 0 1px var(--line)}
 .card h3{margin:0 0 10px;font-size:14.5px;font-weight:800}
 .steps{margin:0;padding:0;list-style:none;counter-reset:s}
-.steps li{counter-increment:s;position:relative;padding:0 40px 14px 0;font-size:13.5px;color:var(--body);line-height:1.75}
+.steps li{counter-increment:s;position:relative;padding-block:0 14px;padding-inline:40px 0;font-size:13.5px;color:var(--body);line-height:1.75}
 .steps li:last-child{padding-bottom:0}
-.steps li::before{content:counter(s);position:absolute;right:0;top:1px;width:26px;height:26px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:12.5px;font-weight:800;color:var(--gold);background:var(--gold-dim);box-shadow:inset 0 0 0 1px var(--gold-dim)}
+.steps li::before{content:counter(s);position:absolute;inset-inline-start:0;top:1px;width:26px;height:26px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:12.5px;font-weight:800;color:var(--gold);background:var(--gold-dim);box-shadow:inset 0 0 0 1px var(--gold-dim)}
 .steps b{color:var(--text);font-weight:700}
 .card p{margin:0;font-size:13.5px;color:var(--body);line-height:1.8}
 .k{color:var(--gold);font-weight:700;white-space:nowrap}
@@ -90,104 +101,245 @@ img{display:block}
 .row{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid var(--line);font-size:13px}
 .row:last-child{border-bottom:0}
 .row span{color:var(--muted)}
-.row b{font-weight:700;color:var(--text)}
+.row b{font-weight:700;color:var(--text);text-align:end}
+
+/* footer */
 .foot{margin:24px 22px 0;padding-top:16px;border-top:1px solid var(--line);font-size:11.5px;color:var(--muted);text-align:center;line-height:1.9}
+.foot .langbar{justify-content:center;padding:12px 0 0}
+.foot .lang{direction:ltr}
 </style>
 </head>
 <body>
 <div id="wrap">
 
+  <div class="langbar">
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" data-lang="ar" aria-pressed="true">AR</button>
+      <button type="button" data-lang="en" aria-pressed="false">EN</button>
+    </div>
+  </div>
+
   <header class="hero">
-    <p class="kicker">تطبيق أندرويد · مجاني</p>
-    <img class="logo" src="../assets/icons/icon-512.png" width="112" height="112" alt="شعار صوت الملعب">
-    <h1>صوت الملعب</h1>
-    <p class="tag">مباريات اليوم ونتائج أمس</p>
-    <p class="desc">كل مباريات اليوم ونتائج أمس وترتيب الفرق في عشرة دوريات عربية وأوروبية، بالعربي وعلى شاشتك، بلا إعلانات ولا حساب.</p>
+    <p class="kicker" data-i18n="kicker">تطبيق أندرويد · مجاني</p>
+    <img class="logo" src="../assets/icons/icon-512.png" width="112" height="112" alt="شعار صوت الملعب" data-i18n-alt="logoAlt">
+    <h1><span data-i18n="name">صوت الملعب</span><small data-i18n="nameNative"></small></h1>
+    <p class="tag" data-i18n="tag">مباريات اليوم ونتائج أمس</p>
+    <p class="desc" data-i18n="desc">كل مباريات اليوم ونتائج أمس وترتيب الفرق في عشرة دوريات عربية وأوروبية، بالعربي وعلى شاشتك، بلا إعلانات ولا حساب.</p>
     <div class="badges">
-      <span class="badge">بلا إعلانات</span>
-      <span class="badge">بلا حساب</span>
-      <span class="badge">واجهة عربية كاملة</span>
+      <span class="badge" data-i18n="b1">بلا إعلانات</span>
+      <span class="badge" data-i18n="b2">بلا حساب</span>
+      <span class="badge" data-i18n="b3">واجهة عربية كاملة</span>
     </div>
   </header>
 
   <section class="dl">
-    <a id="dl" class="btn is-off" aria-disabled="true">تثبيت التطبيق</a>
-    <p class="fileline">APK · <b>الإصدار 1.0</b> · <b>65 كيلوبايت</b></p>
-    <div id="dlnote" class="note">الملف قيد التجهيز وسيظهر هنا فور رفعه.</div>
-    <p class="alt"><a href="../">أو افتح النسخة التي تعمل في المتصفح</a></p>
-    <p class="req">ملف واحد لأندرويد 7.0 فأحدث (minSdk 24)، بلا حساب ولا إعلانات ولا شراء داخل التطبيق.</p>
+    <a id="dl" class="btn is-off" aria-disabled="true" data-i18n="btn">تثبيت التطبيق</a>
+    <p class="fileline" data-i18n-html="fileline">APK · <b>الإصدار 1.0</b> · <b>65 كيلوبايت</b></p>
+    <div id="dlnote" class="note" data-i18n="notePending">الملف قيد التجهيز وسيظهر هنا فور رفعه.</div>
+    <p class="alt"><a href="../" data-i18n="alt">أو افتح النسخة التي تعمل في المتصفح</a></p>
+    <p class="req" data-i18n="req">ملف واحد لأندرويد 7.0 فأحدث (minSdk 24)، بلا حساب ولا إعلانات ولا شراء داخل التطبيق.</p>
   </section>
 
   <section class="sec">
-    <h2>من داخل التطبيق</h2>
+    <h2 data-i18n="galleryHead">من داخل التطبيق</h2>
     <div class="rail">
-      <figure class="shot"><img src="mock/home.jpg" alt="مباريات اليوم في مكان واحد" loading="lazy"></figure>
-      <figure class="shot"><img src="mock/standings.jpg" alt="الترتيب محدّث لكل دوري" loading="lazy"></figure>
-      <figure class="shot"><img src="mock/fixtures.jpg" alt="مباريات الدوري في يومها" loading="lazy"></figure>
-      <figure class="shot"><img src="mock/caf.jpg" alt="أبطال أفريقيا بالعربي" loading="lazy"></figure>
+      <figure class="shot">
+        <figcaption class="cap" data-i18n="cap1">مباريات اليوم في مكان واحد</figcaption>
+        <img src="mock/home.jpg" alt="مباريات اليوم في مكان واحد" data-i18n-alt="cap1" loading="lazy">
+      </figure>
+      <figure class="shot">
+        <figcaption class="cap" data-i18n="cap2">الترتيب محدّث لكل دوري</figcaption>
+        <img src="mock/standings.jpg" alt="الترتيب محدّث لكل دوري" data-i18n-alt="cap2" loading="lazy">
+      </figure>
+      <figure class="shot">
+        <figcaption class="cap" data-i18n="cap3">مباريات الدوري في يومها</figcaption>
+        <img src="mock/fixtures.jpg" alt="مباريات الدوري في يومها" data-i18n-alt="cap3" loading="lazy">
+      </figure>
+      <figure class="shot">
+        <figcaption class="cap" data-i18n="cap4">أبطال أفريقيا بالعربي</figcaption>
+        <img src="mock/caf.jpg" alt="أبطال أفريقيا بالعربي" data-i18n-alt="cap4" loading="lazy">
+      </figure>
     </div>
-    <p class="hint">اسحب لرؤية الباقي.</p>
+    <p class="hint" data-i18n="hint">اسحب لرؤية الباقي.</p>
   </section>
 
   <section class="card">
-    <h3>التثبيت على أندرويد</h3>
+    <h3 data-i18n="stepsHead">التثبيت على أندرويد</h3>
     <ol class="steps">
-      <li>اضغط <b>تثبيت التطبيق</b> وانتظر حتى ينتهي نزول الملف.</li>
-      <li>افتح الملف من شريط التنزيلات في المتصفح.</li>
-      <li>لو ظهر تحذير أن التثبيت من مصدر غير معروف، اختر <b>الإعدادات</b> ثم اسمح للمتصفح بالتثبيت، وارجع واضغط <b>تثبيت</b>.</li>
-      <li>بعد لحظات ستجد التطبيق على شاشتك باسم <b>صوت الملعب</b>.</li>
+      <li data-i18n-html="s1">اضغط <b>تثبيت التطبيق</b> وانتظر حتى ينتهي نزول الملف.</li>
+      <li data-i18n-html="s2">افتح الملف من شريط التنزيلات في المتصفح.</li>
+      <li data-i18n-html="s3">لو ظهر تحذير أن التثبيت من مصدر غير معروف، اختر <b>الإعدادات</b> ثم اسمح للمتصفح بالتثبيت، وارجع واضغط <b>تثبيت</b>.</li>
+      <li data-i18n-html="s4">بعد لحظات ستجد التطبيق على شاشتك باسم <b>صوت الملعب</b>.</li>
     </ol>
   </section>
 
   <section class="card">
-    <h3>على الآيفون</h3>
-    <p>لا يوجد ملف تثبيت للآيفون. افتح التطبيق في <b>سفاري</b>، اضغط زر المشاركة، ثم اختر <span class="k">أضف إلى الشاشة الرئيسية</span>، وسيظهر كتطبيق على شاشتك.</p>
+    <h3 data-i18n="iosHead">على الآيفون</h3>
+    <p data-i18n-html="iosBody">لا يوجد ملف تثبيت للآيفون. افتح التطبيق في <b>سفاري</b>، اضغط زر المشاركة، ثم اختر <span class="k">أضف إلى الشاشة الرئيسية</span>، وسيظهر كتطبيق على شاشتك.</p>
   </section>
 
   <section class="data">
-    <div class="row"><span>الإصدار</span><b>1.0</b></div>
-    <div class="row"><span>الحجم</span><b>65 كيلوبايت</b></div>
-    <div class="row"><span>المتطلب</span><b>أندرويد 7.0 فأحدث</b></div>
-    <div class="row"><span>اسم الحزمة</span><b>com.hozaifa.sawtalmalaeb</b></div>
+    <div class="row"><span data-i18n="dVersion">الإصدار</span><b>1.0</b></div>
+    <div class="row"><span data-i18n="dSize">الحجم</span><b data-i18n="sizeValue">65 كيلوبايت</b></div>
+    <div class="row"><span data-i18n="dReq">المتطلب</span><b data-i18n="reqValue">أندرويد 7.0 فأحدث</b></div>
+    <div class="row"><span data-i18n="dPkg">اسم الحزمة</span><b>com.hozaifa.sawtalmalaeb</b></div>
   </section>
 
   <div class="foot">
-    صوت الملعب · مجاني وبدون إعلانات<br>
-    البيانات من ESPN وتتحدث تلقائياً كل ربع ساعة
+    <span data-i18n="foot1">صوت الملعب · مجاني وبدون إعلانات</span><br>
+    <span data-i18n="foot2">البيانات من ESPN وتتحدث تلقائياً كل ربع ساعة</span>
+    <div class="langbar">
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" data-lang="ar" aria-pressed="true">AR</button>
+        <button type="button" data-lang="en" aria-pressed="false">EN</button>
+      </div>
+    </div>
   </div>
 
 </div>
 
 <script>
 (function () {
+  var T = {
+    ar: {
+      title: 'صوت الملعب — تحميل التطبيق',
+      desc: 'صوت الملعب: مباريات اليوم ونتائج أمس وترتيب الفرق بالعربي. تطبيق أندرويد مجاني، ونسخة تعمل من المتصفح.',
+      logoAlt: 'شعار صوت الملعب',
+      kicker: 'تطبيق أندرويد · مجاني',
+      name: 'صوت الملعب',
+      nameNative: '',
+      tag: 'مباريات اليوم ونتائج أمس',
+      desc: 'كل مباريات اليوم ونتائج أمس وترتيب الفرق في عشرة دوريات عربية وأوروبية، بالعربي وعلى شاشتك، بلا إعلانات ولا حساب.',
+      b1: 'بلا إعلانات', b2: 'بلا حساب', b3: 'واجهة عربية كاملة',
+      btn: 'تثبيت التطبيق',
+      fileline: 'APK · <b>الإصدار 1.0</b> · <b>65 كيلوبايت</b>',
+      notePending: 'الملف قيد التجهيز وسيظهر هنا فور رفعه.',
+      noteReady: 'جاهز للتحميل',
+      alt: 'أو افتح النسخة التي تعمل في المتصفح',
+      req: 'ملف واحد لأندرويد 7.0 فأحدث (minSdk 24)، بلا حساب ولا إعلانات ولا شراء داخل التطبيق.',
+      galleryHead: 'من داخل التطبيق',
+      cap1: 'مباريات اليوم في مكان واحد',
+      cap2: 'الترتيب محدّث لكل دوري',
+      cap3: 'مباريات الدوري في يومها',
+      cap4: 'أبطال أفريقيا بالعربي',
+      hint: 'اسحب لرؤية الباقي.',
+      stepsHead: 'التثبيت على أندرويد',
+      s1: 'اضغط <b>تثبيت التطبيق</b> وانتظر حتى ينتهي نزول الملف.',
+      s2: 'افتح الملف من شريط التنزيلات في المتصفح.',
+      s3: 'لو ظهر تحذير أن التثبيت من مصدر غير معروف، اختر <b>الإعدادات</b> ثم اسمح للمتصفح بالتثبيت، وارجع واضغط <b>تثبيت</b>.',
+      s4: 'بعد لحظات ستجد التطبيق على شاشتك باسم <b>صوت الملعب</b>.',
+      iosHead: 'على الآيفون',
+      iosBody: 'لا يوجد ملف تثبيت للآيفون. افتح التطبيق في <b>سفاري</b>، اضغط زر المشاركة، ثم اختر <span class="k">أضف إلى الشاشة الرئيسية</span>، وسيظهر كتطبيق على شاشتك.',
+      dVersion: 'الإصدار', dSize: 'الحجم', dReq: 'المتطلب', dPkg: 'اسم الحزمة',
+      sizeValue: '65 كيلوبايت', reqValue: 'أندرويد 7.0 فأحدث',
+      foot1: 'صوت الملعب · مجاني وبدون إعلانات',
+      foot2: 'البيانات من ESPN وتتحدث تلقائياً كل ربع ساعة'
+    },
+    en: {
+      title: 'Sawt Al Malaeb — Download the app',
+      desc: 'Sawt Al Malaeb: today\'s football matches, yesterday\'s results and the league tables. A free Android app, plus a version that runs in the browser.',
+      logoAlt: 'Sawt Al Malaeb logo',
+      kicker: 'Android app · Free',
+      name: 'Sawt Al Malaeb',
+      nameNative: 'صوت الملعب',
+      tag: 'Today\'s matches and yesterday\'s results',
+      desc: 'Every match today, yesterday\'s results and the league tables across ten Arab and European leagues. In Arabic, on your phone, with no ads and no account.',
+      b1: 'No ads', b2: 'No account', b3: 'Fully Arabic',
+      btn: 'Install the app',
+      fileline: 'APK · <b>Version 1.0</b> · <b>65 KB</b>',
+      notePending: 'The file is being prepared and will appear here.',
+      noteReady: 'Ready to download',
+      alt: 'Or open the version that runs in the browser',
+      req: 'One file for Android 7.0 and up (minSdk 24). No account, no ads, nothing to buy inside the app.',
+      galleryHead: 'Inside the app',
+      cap1: 'Today\'s matches, in one place',
+      cap2: 'Every league table, kept current',
+      cap3: 'Each league\'s matches, day by day',
+      cap4: 'The African Champions League, in Arabic',
+      hint: 'Swipe to see the rest.',
+      stepsHead: 'Installing on Android',
+      s1: 'Tap <b>Install the app</b> and wait for the download to finish.',
+      s2: 'Open the file from your browser\'s downloads.',
+      s3: 'If Android warns that the install is from an unknown source, tap <b>Settings</b>, allow your browser to install, then come back and tap <b>Install</b>.',
+      s4: 'The app appears on your home screen as <b>Sawt Al Malaeb</b>.',
+      iosHead: 'On iPhone',
+      iosBody: 'There is no install file for iPhone. Open the app in <b>Safari</b>, tap Share, then choose <span class="k">Add to Home Screen</span> and it sits on your home screen like an app.',
+      dVersion: 'Version', dSize: 'Size', dReq: 'Requires', dPkg: 'Package name',
+      sizeValue: '65 KB', reqValue: 'Android 7.0 and up',
+      foot1: 'Sawt Al Malaeb · free and ad-free',
+      foot2: 'Match data from ESPN, refreshed every 15 minutes'
+    }
+  };
+
+  var KEY = 'sawt.lang';
+  var root = document.documentElement;
   var btn = document.getElementById('dl');
   var note = document.getElementById('dlnote');
   var file = '../android/sawt-almalaeb.apk';
-  var offMsg = 'الملف قيد التجهيز وسيظهر هنا فور رفعه.';
+  var ready = false;
+  var lang = 'ar';
 
-  function off(msg) {
+  function apply(l) {
+    lang = (l === 'en') ? 'en' : 'ar';
+    var d = T[lang];
+    root.lang = lang;
+    root.dir = (lang === 'ar') ? 'rtl' : 'ltr';
+    document.title = d.title;
+    var md = document.getElementById('metaDesc');
+    if (md) md.setAttribute('content', d.desc);
+
+    document.querySelectorAll('[data-i18n]').forEach(function (el) {
+      var k = el.getAttribute('data-i18n');
+      if (d[k] !== undefined) el.textContent = d[k];
+    });
+    document.querySelectorAll('[data-i18n-html]').forEach(function (el) {
+      var k = el.getAttribute('data-i18n-html');
+      if (d[k] !== undefined) el.innerHTML = d[k];
+    });
+    document.querySelectorAll('[data-i18n-alt]').forEach(function (el) {
+      var k = el.getAttribute('data-i18n-alt');
+      if (d[k] !== undefined) el.setAttribute('alt', d[k]);
+    });
+    document.querySelectorAll('.lang button').forEach(function (b) {
+      b.setAttribute('aria-pressed', b.getAttribute('data-lang') === lang ? 'true' : 'false');
+    });
+
+    if (ready) { on(); } else { off(); }
+    try { localStorage.setItem(KEY, lang); } catch (e) {}
+  }
+
+  function off() {
     btn.className = 'btn is-off';
     btn.setAttribute('aria-disabled', 'true');
     btn.removeAttribute('href');
     btn.removeAttribute('download');
     note.className = 'note';
-    note.textContent = msg;
+    note.textContent = T[lang].notePending;
   }
   function on() {
+    ready = true;
     btn.className = 'btn';
     btn.removeAttribute('aria-disabled');
     btn.setAttribute('href', file);
     btn.setAttribute('download', 'sawt-almalaeb.apk');
     note.className = 'note ok';
-    note.textContent = 'جاهز للتحميل';
+    note.textContent = T[lang].noteReady;
   }
 
-  off(offMsg);
+  document.querySelectorAll('.lang button').forEach(function (b) {
+    b.addEventListener('click', function () { apply(b.getAttribute('data-lang')); });
+  });
+
+  var stored = null;
+  try { stored = localStorage.getItem(KEY); } catch (e) {}
+  var qs = new URLSearchParams(location.search).get('lang');
+  apply(qs || stored || 'ar');
+
   try {
     fetch(file, { method: 'HEAD', cache: 'no-store' }).then(function (r) {
-      if (r.ok) { on(); } else { off(offMsg); }
-    }).catch(function () { off(offMsg); });
-  } catch (e) { off(offMsg); }
+      if (r.ok) { on(); } else { off(); }
+    }).catch(function () { off(); });
+  } catch (e) { off(); }
 })();
 </script>
 </body>
