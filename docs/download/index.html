@@ -47,24 +47,28 @@ img{display:block}
 .lang button[aria-pressed="true"]{color:var(--gold);background:var(--gold-dim)}
 
 /* hero */
-.hero{padding:14px 22px 22px;text-align:center}
-.kicker{font-size:11.5px;letter-spacing:.4px;color:var(--gold);font-weight:700;margin:0 0 14px}
-.logo{width:112px;height:112px;border-radius:26px;margin:0 auto 14px;box-shadow:0 18px 44px rgba(0,0,0,.55),0 0 0 1px var(--line)}
-.hero h1{margin:0;font-size:27px;font-weight:800;letter-spacing:0;line-height:1.25}
-.hero h1 small{font-size:15px;font-weight:600;color:var(--muted);margin-inline-start:9px;white-space:nowrap}
-.tag{margin:7px 0 0;font-size:15px;font-weight:600;color:var(--gold)}
+.hero{padding:8px 22px 20px;text-align:center}
+.kicker{font-size:11.5px;letter-spacing:.4px;color:var(--gold);font-weight:700;margin:0 0 16px}
+.head{display:flex;direction:ltr;align-items:center;justify-content:center;gap:14px}
+.titles{text-align:right;min-width:0}
+.logo{width:86px;height:86px;border-radius:22px;flex:0 0 auto;box-shadow:0 14px 34px rgba(0,0,0,.5),0 0 0 1px var(--line)}
+.hero h1{margin:0;font-size:26px;font-weight:800;letter-spacing:0;line-height:1.2}
+.hero h1 small{font-size:14px;font-weight:600;color:var(--muted);margin-inline-start:8px;white-space:nowrap}
+.tag{margin:5px 0 0;font-size:13.5px;font-weight:600;color:var(--gold)}
 .desc{margin:10px auto 0;max-width:370px;color:var(--muted);font-size:13.5px;line-height:1.75}
 .badges{display:flex;gap:7px;justify-content:center;flex-wrap:wrap;margin:14px 0 0}
 .badge{font-size:11px;color:var(--body);background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:999px;padding:4px 11px}
 
 /* download */
-.dl{margin-inline:22px;padding:18px 16px 16px;background:var(--card2);border-radius:20px;box-shadow:inset 0 0 0 1px var(--line)}
+.dl{margin:0 22px;padding:0;background:none;box-shadow:none}
 .btn{
-  display:flex;align-items:center;justify-content:center;gap:9px;height:52px;border-radius:14px;
-  font-size:16px;font-weight:800;text-decoration:none;
+  display:flex;direction:ltr;align-items:center;justify-content:center;gap:10px;width:100%;
+  height:56px;border-radius:16px;
+  font-size:17px;font-weight:800;text-decoration:none;
   background:var(--gold);color:var(--on-gold);
   box-shadow:0 10px 24px rgba(233,190,95,.18);
 }
+.btn .ico{width:20px;height:20px;flex:0 0 auto}
 .btn:active{transform:translateY(1px)}
 .btn.is-off{background:var(--card);color:var(--muted);box-shadow:inset 0 0 0 1px var(--line);cursor:default}
 .fileline{margin:11px 0 0;text-align:center;font-size:12px;color:var(--muted)}
@@ -80,8 +84,8 @@ img{display:block}
 .sec h2::before{content:"";width:3px;height:16px;border-radius:2px;background:var(--gold);display:block;flex:0 0 auto}
 .rail{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 22px 14px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
 .rail::-webkit-scrollbar{display:none}
-.shot{flex:0 0 auto;width:min(88vw,360px);scroll-snap-align:center;margin:0}
-.cap{margin:0 2px 9px;font-size:12.5px;font-weight:700;color:var(--body);text-align:center;line-height:1.5}
+.shot{flex:0 0 auto;width:min(44vw,172px);scroll-snap-align:start;margin:0}
+.cap{margin:0 2px 8px;font-size:11.5px;font-weight:700;color:var(--body);text-align:center;line-height:1.45;min-height:2.9em}
 .shot img{width:100%;height:auto;border-radius:18px;box-shadow:0 14px 34px rgba(0,0,0,.45)}
 .hint{margin:0 22px;font-size:11.5px;color:var(--muted)}
 
@@ -121,9 +125,13 @@ img{display:block}
 
   <header class="hero">
     <p class="kicker" data-i18n="kicker">تطبيق أندرويد · مجاني</p>
-    <img class="logo" src="../assets/icons/icon-512.png" width="112" height="112" alt="شعار صوت الملعب" data-i18n-alt="logoAlt">
-    <h1><span data-i18n="name">صوت الملعب</span><small data-i18n="nameNative"></small></h1>
-    <p class="tag" data-i18n="tag">مباريات اليوم ونتائج أمس</p>
+    <div class="head">
+      <div class="titles">
+        <h1><span data-i18n="name">صوت الملعب</span><small data-i18n="nameNative"></small></h1>
+        <p class="tag" data-i18n="tag">مباريات اليوم ونتائج أمس</p>
+      </div>
+      <img class="logo" src="../assets/icons/icon-512.png" width="86" height="86" alt="شعار صوت الملعب" data-i18n-alt="logoAlt">
+    </div>
     <p class="desc" data-i18n="desc">كل مباريات اليوم ونتائج أمس وترتيب الفرق في عشرة دوريات عربية وأوروبية، بالعربي وعلى شاشتك، بلا إعلانات ولا حساب.</p>
     <div class="badges">
       <span class="badge" data-i18n="b1">بلا إعلانات</span>
@@ -133,7 +141,7 @@ img{display:block}
   </header>
 
   <section class="dl">
-    <a id="dl" class="btn is-off" aria-disabled="true" data-i18n="btn">تثبيت التطبيق</a>
+    <a id="dl" class="btn is-off" aria-disabled="true"><span data-i18n="btn">تثبيت</span><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="M7 11l5 5 5-5"/><path d="M5 20h14"/></svg></a>
     <p class="fileline" data-i18n-html="fileline">APK · <b>الإصدار 1.0</b> · <b>65 كيلوبايت</b></p>
     <div id="dlnote" class="note" data-i18n="notePending">الملف قيد التجهيز وسيظهر هنا فور رفعه.</div>
     <p class="alt"><a href="../" data-i18n="alt">أو افتح النسخة التي تعمل في المتصفح</a></p>
@@ -211,7 +219,7 @@ img{display:block}
       tag: 'مباريات اليوم ونتائج أمس',
       desc: 'كل مباريات اليوم ونتائج أمس وترتيب الفرق في عشرة دوريات عربية وأوروبية، بالعربي وعلى شاشتك، بلا إعلانات ولا حساب.',
       b1: 'بلا إعلانات', b2: 'بلا حساب', b3: 'واجهة عربية كاملة',
-      btn: 'تثبيت التطبيق',
+      btn: 'تثبيت',
       fileline: 'APK · <b>الإصدار 1.0</b> · <b>65 كيلوبايت</b>',
       notePending: 'الملف قيد التجهيز وسيظهر هنا فور رفعه.',
       noteReady: 'جاهز للتحميل',
@@ -224,7 +232,7 @@ img{display:block}
       cap4: 'أبطال أفريقيا بالعربي',
       hint: 'اسحب لرؤية الباقي.',
       stepsHead: 'التثبيت على أندرويد',
-      s1: 'اضغط <b>تثبيت التطبيق</b> وانتظر حتى ينتهي نزول الملف.',
+      s1: 'اضغط <b>تثبيت</b> وانتظر حتى ينتهي نزول الملف.',
       s2: 'افتح الملف من شريط التنزيلات في المتصفح.',
       s3: 'لو ظهر تحذير أن التثبيت من مصدر غير معروف، اختر <b>الإعدادات</b> ثم اسمح للمتصفح بالتثبيت، وارجع واضغط <b>تثبيت</b>.',
       s4: 'بعد لحظات ستجد التطبيق على شاشتك باسم <b>صوت الملعب</b>.',
@@ -245,7 +253,7 @@ img{display:block}
       tag: 'Today\'s matches and yesterday\'s results',
       desc: 'Every match today, yesterday\'s results and the league tables across ten Arab and European leagues. In Arabic, on your phone, with no ads and no account.',
       b1: 'No ads', b2: 'No account', b3: 'Fully Arabic',
-      btn: 'Install the app',
+      btn: 'Install',
       fileline: 'APK · <b>Version 1.0</b> · <b>65 KB</b>',
       notePending: 'The file is being prepared and will appear here.',
       noteReady: 'Ready to download',
@@ -258,7 +266,7 @@ img{display:block}
       cap4: 'The African Champions League, in Arabic',
       hint: 'Swipe to see the rest.',
       stepsHead: 'Installing on Android',
-      s1: 'Tap <b>Install the app</b> and wait for the download to finish.',
+      s1: 'Tap <b>Install</b> and wait for the download to finish.',
       s2: 'Open the file from your browser\'s downloads.',
       s3: 'If Android warns that the install is from an unknown source, tap <b>Settings</b>, allow your browser to install, then come back and tap <b>Install</b>.',
       s4: 'The app appears on your home screen as <b>Sawt Al Malaeb</b>.',
