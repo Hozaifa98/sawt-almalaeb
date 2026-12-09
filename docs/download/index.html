@@ -147,6 +147,14 @@ img{display:block}
 .card p{margin:0;font-size:13.5px;color:var(--body);line-height:1.8}
 .k{color:var(--gold);font-weight:700;white-space:nowrap}
 
+/* qr card */
+.qrcard{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin:14px 22px 0;padding:14px;background:var(--card2);border-radius:18px;box-shadow:inset 0 0 0 1px var(--line)}
+.qrimg{width:104px;height:104px;flex:0 0 auto;border-radius:12px;background:#fff;padding:6px;box-shadow:0 0 0 1px var(--gold-dim)}
+.qrtxt{min-width:150px;flex:1 1 150px}
+.qrl{margin:0;font-size:13px;font-weight:700;color:var(--text);line-height:1.6}
+.qrs{margin:6px 0 0;font-size:11.5px;color:var(--muted);line-height:1.6}
+@media (max-width:339px){.qrcard{flex-direction:column}.qrimg{margin-inline:auto}.qrtxt{flex:0 0 auto;text-align:center}}
+
 /* data */
 .data{margin:14px 22px 0;padding:6px 16px;background:var(--card2);border-radius:18px;box-shadow:inset 0 0 0 1px var(--line)}
 .row{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid var(--line);font-size:13px}
@@ -270,6 +278,14 @@ img{display:block}
     </ol>
   </section>
 
+  <section class="qrcard">
+    <img class="qrimg" src="qr.png" width="104" height="104" alt="رمز QR لصفحة تحميل صوت الملعب" data-i18n-alt="qrAlt">
+    <div class="qrtxt">
+      <p class="qrl" data-i18n="qrLine">امسح الرمز بكاميرا الهاتف لتفتح الصفحة على جهازك.</p>
+      <p class="qrs" data-i18n="qrSub">مفيد أيضاً لإرسال الصفحة إلى نفسك.</p>
+    </div>
+  </section>
+
   <section class="card">
     <h3 data-i18n="iosHead">على الآيفون</h3>
     <p data-i18n-html="iosBody">لا يوجد ملف تثبيت للآيفون. افتح التطبيق في <b>سفاري</b>، اضغط زر المشاركة، ثم اختر <span class="k">أضف إلى الشاشة الرئيسية</span>، وسيظهر كتطبيق على شاشتك.</p>
@@ -341,6 +357,9 @@ img{display:block}
       s2: 'افتح الملف من شريط التنزيلات في المتصفح.',
       s3: 'لو ظهر تحذير أن التثبيت من مصدر غير معروف، اختر <b>الإعدادات</b> ثم اسمح للمتصفح بالتثبيت، وارجع واضغط <b>تثبيت</b>.',
       s4: 'بعد لحظات ستجد التطبيق على شاشتك باسم <b>صوت الملعب</b>.',
+      qrLine: 'امسح الرمز بكاميرا الهاتف لتفتح الصفحة على جهازك.',
+      qrSub: 'مفيد أيضاً لإرسال الصفحة إلى نفسك.',
+      qrAlt: 'رمز QR لصفحة تحميل صوت الملعب',
       iosHead: 'على الآيفون',
       iosBody: 'لا يوجد ملف تثبيت للآيفون. افتح التطبيق في <b>سفاري</b>، اضغط زر المشاركة، ثم اختر <span class="k">أضف إلى الشاشة الرئيسية</span>، وسيظهر كتطبيق على شاشتك.',
       dVersion: 'الإصدار', dSize: 'الحجم', dReq: 'المتطلب',
@@ -387,6 +406,9 @@ img{display:block}
       s2: 'Open the file from your browser\'s downloads.',
       s3: 'If Android warns that the install is from an unknown source, tap <b>Settings</b>, allow your browser to install, then come back and tap <b>Install</b>.',
       s4: 'The app appears on your home screen as <b>Sawt Al Malaeb</b>.',
+      qrLine: 'Scan the code with your phone camera to open this page on your phone.',
+      qrSub: 'Also handy for sending the page to yourself.',
+      qrAlt: 'QR code for the Sawt Al Malaeb download page',
       iosHead: 'On iPhone',
       iosBody: 'There is no install file for iPhone. Open the app in <b>Safari</b>, tap Share, then choose <span class="k">Add to Home Screen</span> and it sits on your home screen like an app.',
       dVersion: 'Version', dSize: 'Size', dReq: 'Requires',
