@@ -1,0 +1,37 @@
+name: تحديث البيانات
+
+on:
+  schedule:
+    - cron: '*/15 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: data-update
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: جلب بيانات ESPN
+        run: node scripts/fetch.js
+      - name: بناء الصفحة
+        run: node build.js
+      - name: حفظ التغييرات
+        run: |
+          git config user.name "kora-bot"
+          git config user.email "kora-bot@users.noreply.github.com"
+          git add -A docs data
+          if git diff --staged --quiet; then
+            echo "لا يوجد تغيير"
+          else
+            git commit -m "تحديث بيانات $(date -u +'%Y-%m-%d %H:%M UTC')"
+            git push
+          fi
