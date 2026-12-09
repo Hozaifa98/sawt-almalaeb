@@ -89,6 +89,7 @@ img{display:block}
 .shot img{width:100%;height:auto;border-radius:18px;box-shadow:0 14px 34px rgba(0,0,0,.45)}
 .hint{margin:0 22px;font-size:11.5px;color:var(--muted)}
 
+
 /* cards */
 .card{margin:14px 22px 0;padding:16px;background:var(--card2);border-radius:18px;box-shadow:inset 0 0 0 1px var(--line)}
 .card h3{margin:0 0 10px;font-size:14.5px;font-weight:800}
@@ -106,6 +107,15 @@ img{display:block}
 .row:last-child{border-bottom:0}
 .row span{color:var(--muted)}
 .row b{font-weight:700;color:var(--text);text-align:end}
+
+/* gold diamond section marker (support) */
+.sec h2.dia::before{width:8px;height:8px;border-radius:2px;transform:rotate(45deg)}
+
+/* support */
+.sup h2{margin-bottom:12px}
+.suprow{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 22px;padding:15px 16px;background:var(--card2);border-radius:16px;box-shadow:inset 0 0 0 1px var(--line)}
+.supl{font-size:13.5px;font-weight:700;color:var(--text)}
+.pill{font-size:11.5px;font-weight:700;color:var(--gold);background:var(--gold-dim);border-radius:999px;padding:5px 13px;white-space:nowrap}
 
 /* footer */
 .foot{margin:24px 22px 0;padding-top:16px;border-top:1px solid var(--line);font-size:11.5px;color:var(--muted);text-align:center;line-height:1.9}
@@ -171,6 +181,8 @@ img{display:block}
     <p class="hint" data-i18n="hint">اسحب لرؤية الباقي.</p>
   </section>
 
+  
+
   <section class="card">
     <h3 data-i18n="stepsHead">التثبيت على أندرويد</h3>
     <ol class="steps">
@@ -193,9 +205,19 @@ img{display:block}
     <div class="row"><span data-i18n="dPkg">اسم الحزمة</span><b>com.hozaifa.sawtalmalaeb</b></div>
   </section>
 
+  <section class="sec sup">
+    <h2 class="dia" data-i18n="supHead">دعم التطبيق</h2>
+    <div class="suprow">
+      <span class="supl" data-i18n="supLabel">التواصل والدعم</span>
+      <span class="pill" data-i18n="soon">قريبًا</span>
+    </div>
+  </section>
+
   <div class="foot">
     <span data-i18n="foot1">صوت الملعب · مجاني وبدون إعلانات</span><br>
-    <span data-i18n="foot2">البيانات من ESPN وتتحدث تلقائياً كل ربع ساعة</span>
+    <span data-i18n="foot2">البيانات من ESPN وتتحدث تلقائياً كل ربع ساعة</span><br>
+    <span data-i18n="devLine">المطوّر: صوت الملعب</span><br>
+    <span data-i18n="copyLine">صوت الملعب © 2026</span>
     <div class="langbar">
       <div class="lang" role="group" aria-label="Language">
         <button type="button" data-lang="ar" aria-pressed="true">AR</button>
@@ -231,6 +253,7 @@ img{display:block}
       cap3: 'مباريات الدوري في يومها',
       cap4: 'أبطال أفريقيا بالعربي',
       hint: 'اسحب لرؤية الباقي.',
+      
       stepsHead: 'التثبيت على أندرويد',
       s1: 'اضغط <b>تثبيت</b> وانتظر حتى ينتهي نزول الملف.',
       s2: 'افتح الملف من شريط التنزيلات في المتصفح.',
@@ -241,7 +264,12 @@ img{display:block}
       dVersion: 'الإصدار', dSize: 'الحجم', dReq: 'المتطلب', dPkg: 'اسم الحزمة',
       sizeValue: '65 كيلوبايت', reqValue: 'أندرويد 7.0 فأحدث',
       foot1: 'صوت الملعب · مجاني وبدون إعلانات',
-      foot2: 'البيانات من ESPN وتتحدث تلقائياً كل ربع ساعة'
+      foot2: 'البيانات من ESPN وتتحدث تلقائياً كل ربع ساعة',
+      supHead: 'دعم التطبيق',
+      supLabel: 'التواصل والدعم',
+      soon: 'قريبًا',
+      devLine: 'المطوّر: صوت الملعب',
+      copyLine: 'صوت الملعب © 2026'
     },
     en: {
       title: 'Sawt Al Malaeb — Download the app',
@@ -265,6 +293,7 @@ img{display:block}
       cap3: 'Each league\'s matches, day by day',
       cap4: 'The African Champions League, in Arabic',
       hint: 'Swipe to see the rest.',
+      
       stepsHead: 'Installing on Android',
       s1: 'Tap <b>Install</b> and wait for the download to finish.',
       s2: 'Open the file from your browser\'s downloads.',
@@ -275,7 +304,12 @@ img{display:block}
       dVersion: 'Version', dSize: 'Size', dReq: 'Requires', dPkg: 'Package name',
       sizeValue: '65 KB', reqValue: 'Android 7.0 and up',
       foot1: 'Sawt Al Malaeb · free and ad-free',
-      foot2: 'Match data from ESPN, refreshed every 15 minutes'
+      foot2: 'Match data from ESPN, refreshed every 15 minutes',
+      supHead: 'App support',
+      supLabel: 'Contact and support',
+      soon: 'Soon',
+      devLine: 'Developer: Sawt Al Malaeb',
+      copyLine: 'Sawt Al Malaeb © 2026'
     }
   };
 
@@ -308,11 +342,13 @@ img{display:block}
       var k = el.getAttribute('data-i18n-alt');
       if (d[k] !== undefined) el.setAttribute('alt', d[k]);
     });
+    
     document.querySelectorAll('.lang button').forEach(function (b) {
       b.setAttribute('aria-pressed', b.getAttribute('data-lang') === lang ? 'true' : 'false');
     });
 
     if (ready) { on(); } else { off(); }
+    
     try { localStorage.setItem(KEY, lang); } catch (e) {}
   }
 
@@ -350,5 +386,7 @@ img{display:block}
   } catch (e) { off(); }
 })();
 </script>
+
+
 </body>
 </html>
