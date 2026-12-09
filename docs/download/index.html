@@ -88,7 +88,53 @@ img{display:block}
 .cap{margin:0 2px 8px;font-size:11.5px;font-weight:700;color:var(--body);text-align:center;line-height:1.45;min-height:2.9em}
 .shot img{width:100%;height:auto;border-radius:18px;box-shadow:0 14px 34px rgba(0,0,0,.45)}
 .hint{margin:0 22px;font-size:11.5px;color:var(--muted)}
-
+/* ratings and reviews */
+.revsub{margin:0 22px 16px;font-size:12.5px;color:var(--muted);line-height:1.7}
+.rsum{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:center;margin:0 22px}
+.ravg{text-align:center;min-width:92px}
+.avg{display:block;font-size:48px;line-height:1.05;font-weight:800;color:var(--text);letter-spacing:-1.5px;font-variant-numeric:tabular-nums}
+.avg.empty{color:var(--muted);font-size:38px;letter-spacing:0}
+.ravg.empty .stars{color:var(--muted)}
+.stars{display:flex;gap:3px;justify-content:center;direction:ltr;margin-top:7px;color:var(--gold)}
+.stars svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round}
+.stars .on svg{fill:currentColor}
+.rcount{margin:7px 0 0;font-size:11.5px;color:var(--muted)}
+.rhist{display:grid;gap:8px}
+.hrow{display:grid;grid-template-columns:10px minmax(0,1fr) 10px;gap:10px;align-items:center;font-size:11.5px;color:var(--muted)}
+.hn,.hc{text-align:center;font-variant-numeric:tabular-nums}
+.ht{display:block;height:8px;border-radius:999px;background:rgba(255,255,255,.07);overflow:hidden}
+.ht i{display:block;height:100%;width:0;border-radius:999px;background:var(--gold);transition:width .3s}
+.rdiv{height:1px;background:var(--line);margin:18px 22px}
+.rpick{margin:0 22px}
+.rpick h3{margin:0 0 10px;font-size:14px;font-weight:800}
+.picks{display:flex;justify-content:center;gap:10px;direction:ltr;margin:0 0 12px}
+.picks button{background:none;border:0;padding:3px;cursor:pointer;color:var(--gold);line-height:0;border-radius:9px}
+.picks svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linejoin:round}
+.picks button.on svg{fill:currentColor}
+.picks button:active{transform:scale(.94)}
+.picks button[disabled]{cursor:default;opacity:.85}
+.rtext{width:100%;min-height:64px;resize:vertical;padding:11px 13px;border-radius:13px;border:1px solid var(--line);background:var(--card2);color:var(--text);font-family:inherit;font-size:13px;line-height:1.6}
+.rtext::placeholder{color:var(--muted)}
+.rtext:disabled{opacity:.6}
+.rrow{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px}
+.rlen{font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums}
+.rsub{appearance:none;border:0;border-radius:12px;background:var(--gold);color:var(--on-gold);font-family:inherit;font-weight:800;font-size:14px;padding:11px 20px;cursor:pointer}
+.rsub[disabled]{background:var(--card);color:var(--muted);box-shadow:inset 0 0 0 1px var(--line);cursor:default}
+.rmsg{margin:10px 0 0;font-size:12px;line-height:1.7}
+.rmsg.ok{color:var(--gold)}
+.rmsg.err{color:#ef9a8b}
+.revh{margin:0 22px 12px;font-size:14.5px;font-weight:800;display:flex;align-items:center;gap:8px}
+.revh::before{content:"";width:8px;height:8px;border-radius:2px;background:var(--gold);transform:rotate(45deg);flex:0 0 auto}
+.rcard{display:grid;grid-template-columns:34px minmax(0,1fr);align-items:start;gap:11px;margin:10px 22px 0;padding:13px 14px;background:var(--card2);border-radius:16px;box-shadow:inset 0 0 0 1px var(--line)}
+.rcard .av{width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.07)}
+.rcard .rn{font-size:12.5px;font-weight:700;color:var(--body)}
+.rcard .rd{display:block;margin:7px 0 0;font-size:11px;color:var(--muted);font-weight:400}
+.rcard .rs{display:flex;gap:2px;direction:ltr;color:var(--gold);margin-top:3px}
+.rcard .rs svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:1.7}
+.rcard .rs .on svg{fill:currentColor}
+.rcard p{margin:6px 0 0;font-size:12.5px;color:var(--body);line-height:1.7;overflow-wrap:anywhere}
+.rnone{margin:0 22px;padding:14px 16px;background:var(--card2);border-radius:16px;box-shadow:inset 0 0 0 1px var(--line);font-size:12.5px;color:var(--muted);line-height:1.8}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
 /* cards */
 .card{margin:14px 22px 0;padding:16px;background:var(--card2);border-radius:18px;box-shadow:inset 0 0 0 1px var(--line)}
@@ -181,7 +227,38 @@ img{display:block}
     <p class="hint" data-i18n="hint">اسحب لرؤية الباقي.</p>
   </section>
 
-  
+  <section class="sec rev">
+    <h2 class="dia" data-i18n="revHead">التقييمات والمراجعات</h2>
+    <p class="revsub" data-i18n="revSub">تقييمات حقيقية من مستخدمي التطبيق.</p>
+
+    <div class="rsum">
+      <div class="ravg">
+        <b class="avg empty" id="avg">&ndash;</b>
+        <div class="stars" id="avgStars"></div>
+        <p class="rcount" id="rcount">لا توجد تقييمات بعد</p>
+      </div>
+      <div class="rhist" id="rhist"></div>
+    </div>
+
+    <div class="rdiv"></div>
+
+    <div class="rpick">
+      <h3 data-i18n="rateHead">قيّم التطبيق</h3>
+      <div class="picks" id="picks" role="group" aria-label="Rating"></div>
+      <label class="sr" for="rtext" data-i18n="reviewLabel">مراجعة قصيرة (اختياري)</label>
+      <textarea id="rtext" class="rtext" maxlength="280" data-i18n-ph="reviewPh" placeholder="اكتب سطراً أو سطرين عن التطبيق…"></textarea>
+      <div class="rrow">
+        <button type="button" class="rsub" id="rsub" data-i18n="submit" disabled>أرسل التقييم</button>
+        <span class="rlen" id="rlen">0/280</span>
+      </div>
+      <p class="rmsg" id="rmsg" hidden></p>
+    </div>
+
+    <div class="rdiv"></div>
+
+    <h3 class="revh" data-i18n="reviewsHead">المراجعات</h3>
+    <div id="rlist"></div>
+  </section>
 
   <section class="card">
     <h3 data-i18n="stepsHead">التثبيت على أندرويد</h3>
@@ -253,7 +330,13 @@ img{display:block}
       cap3: 'مباريات الدوري في يومها',
       cap4: 'أبطال أفريقيا بالعربي',
       hint: 'اسحب لرؤية الباقي.',
-      
+      revHead: 'التقييمات والمراجعات',
+      revSub: 'تقييمات حقيقية من مستخدمي التطبيق.',
+      rateHead: 'قيّم التطبيق',
+      reviewLabel: 'مراجعة قصيرة (اختياري)',
+      reviewPh: 'اكتب سطراً أو سطرين عن التطبيق…',
+      submit: 'أرسل التقييم',
+      reviewsHead: 'المراجعات',
       stepsHead: 'التثبيت على أندرويد',
       s1: 'اضغط <b>تثبيت</b> وانتظر حتى ينتهي نزول الملف.',
       s2: 'افتح الملف من شريط التنزيلات في المتصفح.',
@@ -293,7 +376,13 @@ img{display:block}
       cap3: 'Each league\'s matches, day by day',
       cap4: 'The African Champions League, in Arabic',
       hint: 'Swipe to see the rest.',
-      
+      revHead: 'Ratings and reviews',
+      revSub: 'Real ratings from people using the app.',
+      rateHead: 'Rate the app',
+      reviewLabel: 'A short review (optional)',
+      reviewPh: 'One or two lines about the app…',
+      submit: 'Send rating',
+      reviewsHead: 'Reviews',
       stepsHead: 'Installing on Android',
       s1: 'Tap <b>Install</b> and wait for the download to finish.',
       s2: 'Open the file from your browser\'s downloads.',
@@ -342,13 +431,16 @@ img{display:block}
       var k = el.getAttribute('data-i18n-alt');
       if (d[k] !== undefined) el.setAttribute('alt', d[k]);
     });
-    
+    document.querySelectorAll('[data-i18n-ph]').forEach(function (el) {
+      var k = el.getAttribute('data-i18n-ph');
+      if (d[k] !== undefined) el.setAttribute('placeholder', d[k]);
+    });
     document.querySelectorAll('.lang button').forEach(function (b) {
       b.setAttribute('aria-pressed', b.getAttribute('data-lang') === lang ? 'true' : 'false');
     });
 
     if (ready) { on(); } else { off(); }
-    
+    if (window.__revRender) window.__revRender();
     try { localStorage.setItem(KEY, lang); } catch (e) {}
   }
 
@@ -386,7 +478,230 @@ img{display:block}
   } catch (e) { off(); }
 })();
 </script>
+<script>
+/* ratings and reviews: Supabase REST, anonymous insert, reads published rows only */
+(function () {
+  var CFG = {
+    url: 'https://vgaardvqvvdzenquccpl.supabase.co',
+    key: 'sb_publishable_BGp72SQiCxPh8flUJSRCPg_z0Za0Bxk'
+  };
+  var STAR = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.4l2.62 5.5 5.88.82-4.3 4.1 1.05 5.9L12 17.9l-5.25 2.8 1.05-5.9-4.3-4.1 5.88-.82z"/></svg>';
+  var MAX = 280, MINE = 'sawt.rate.mine', COOL = 30000;
 
+  var el = {
+    avg: document.getElementById('avg'),
+    avgStars: document.getElementById('avgStars'),
+    rcount: document.getElementById('rcount'),
+    rhist: document.getElementById('rhist'),
+    picks: document.getElementById('picks'),
+    text: document.getElementById('rtext'),
+    len: document.getElementById('rlen'),
+    sub: document.getElementById('rsub'),
+    msg: document.getElementById('rmsg'),
+    list: document.getElementById('rlist')
+  };
+  if (!el.avg || !el.picks || !el.list) return;
+  if (!CFG.url || !CFG.key) return;
+
+  var S = {
+    ar: {
+      one: 'تقييم واحد', many: 'تقييمات', none: 'لا توجد تقييمات بعد', user: 'مستخدم التطبيق',
+      noReviews: 'لا توجد مراجعات بعد. ستظهر المراجعات هنا عندما يبدأ المستخدمون بالتقييم.',
+      loadFail: 'تعذّر تحميل التقييمات الآن. أعد تحميل الصفحة بعد قليل.',
+      pick: 'اختر عدد النجوم أولاً.',
+      sending: 'جارٍ الإرسال…', submit: 'أرسل التقييم',
+      thanks: 'شكراً لك، ظهر تقييمك الآن.',
+      mine: 'قيّمت التطبيق من هذا الجهاز.',
+      fail: 'لم يصل التقييم. تحقق من الاتصال وحاول بعد قليل.'
+    },
+    en: {
+      one: '1 rating', many: 'ratings', none: 'No ratings yet', user: 'App user',
+      noReviews: 'No reviews yet. Reviews will appear here once people start rating.',
+      loadFail: 'Ratings could not be loaded right now. Reload the page in a moment.',
+      pick: 'Pick a star rating first.',
+      sending: 'Sending…', submit: 'Send rating',
+      thanks: 'Thank you, your rating is showing now.',
+      mine: 'You rated the app from this device.',
+      fail: 'The rating did not go through. Check your connection and try again in a moment.'
+    }
+  };
+  function L() { return (document.documentElement.lang === 'en') ? 'en' : 'ar'; }
+  function t(k) { return S[L()][k]; }
+  function count(n) { return n === 0 ? t('none') : (n === 1 ? t('one') : n + ' ' + t('many')); }
+
+  var items = [], picked = 0, mine = null, busy = false, loading = true, failed = false, coolUntil = 0, lastMsg = null;
+
+  function stars(n) {
+    var f = document.createDocumentFragment();
+    for (var i = 0; i < 5; i++) {
+      var s = document.createElement('span');
+      if (i < n) s.className = 'on';
+      s.innerHTML = STAR;
+      f.appendChild(s);
+    }
+    return f;
+  }
+  function date(ts) {
+    try {
+      return new Intl.DateTimeFormat(L() === 'ar' ? 'ar-EG-u-nu-latn' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric' }).format(new Date(ts));
+    } catch (e) { return ''; }
+  }
+  function say(kind, key) {
+    lastMsg = key ? { kind: kind, key: key } : null;
+    el.msg.hidden = !key;
+    el.msg.className = 'rmsg' + (kind ? ' ' + kind : '');
+    el.msg.textContent = key ? t(key) : '';
+  }
+
+  function render() {
+    var n = items.length, sum = 0, hist = { 5: 0, 4: 0, 3: 0, 2: 0, 1: 0 };
+    items.forEach(function (it) { sum += it.v; hist[it.v] = (hist[it.v] || 0) + 1; });
+    var avg = n ? sum / n : 0;
+
+    el.avg.textContent = n ? avg.toFixed(1) : '\u2013';
+    el.avg.className = 'avg' + (n ? '' : ' empty');
+    el.avg.parentNode.className = 'ravg' + (n ? '' : ' empty');
+    el.avgStars.textContent = '';
+    el.avgStars.appendChild(stars(n ? Math.round(avg) : 0));
+    el.rcount.textContent = failed ? '\u2013' : count(n);
+
+    var max = 0;
+    [1, 2, 3, 4, 5].forEach(function (v) { if (hist[v] > max) max = hist[v]; });
+    el.rhist.textContent = '';
+    [5, 4, 3, 2, 1].forEach(function (v) {
+      var row = document.createElement('div'); row.className = 'hrow';
+      var hn = document.createElement('span'); hn.className = 'hn'; hn.textContent = v;
+      var ht = document.createElement('span'); ht.className = 'ht';
+      var bar = document.createElement('i');
+      bar.style.width = (max ? Math.round(hist[v] / max * 100) : 0) + '%';
+      ht.appendChild(bar);
+      var hc = document.createElement('span'); hc.className = 'hc'; hc.textContent = failed ? '\u2013' : hist[v];
+      row.appendChild(hn); row.appendChild(ht); row.appendChild(hc);
+      el.rhist.appendChild(row);
+    });
+
+    el.list.textContent = '';
+    if (failed) {
+      var pf = document.createElement('p'); pf.className = 'rnone'; pf.textContent = t('loadFail');
+      el.list.appendChild(pf);
+      return;
+    }
+    if (!n) {
+      var p = document.createElement('p'); p.className = 'rnone'; p.textContent = t('noReviews');
+      el.list.appendChild(p);
+      return;
+    }
+    items.slice().sort(function (a, b) { return b.ts - a.ts; }).forEach(function (it) {
+      var card = document.createElement('article'); card.className = 'rcard';
+      var av = document.createElement('div'); av.className = 'av';
+      var body = document.createElement('div');
+      var rn = document.createElement('div'); rn.className = 'rn'; rn.textContent = t('user');
+      var rs = document.createElement('div'); rs.className = 'rs'; rs.appendChild(stars(it.v));
+      body.appendChild(rn); body.appendChild(rs);
+      if (it.text) {
+        var tx = document.createElement('p'); tx.textContent = it.text; body.appendChild(tx);
+      }
+      var dt = document.createElement('span'); dt.className = 'rd'; dt.textContent = date(it.ts);
+      body.appendChild(dt);
+      card.appendChild(av); card.appendChild(body);
+      el.list.appendChild(card);
+    });
+  }
+
+  function paintPicks() {
+    Array.prototype.forEach.call(el.picks.children, function (b, i) {
+      b.className = i < picked ? 'on' : '';
+      b.setAttribute('aria-pressed', i < picked ? 'true' : 'false');
+    });
+  }
+  function setBusy() {
+    el.sub.disabled = loading || busy || !!mine || picked < 1;
+    el.sub.textContent = busy ? t('sending') : t('submit');
+    el.text.disabled = !!mine;
+    Array.prototype.forEach.call(el.picks.children, function (b) { b.disabled = !!mine || busy; });
+  }
+
+  function api(path, opts) {
+    opts = opts || {};
+    opts.headers = Object.assign({
+      'apikey': CFG.key,
+      'Authorization': 'Bearer ' + CFG.key
+    }, opts.headers || {});
+    return fetch(CFG.url + '/rest/v1/ratings' + path, opts);
+  }
+
+  function load() {
+    return api('?select=stars,review,created_at&published=is.true&order=created_at.desc&limit=200', { cache: 'no-store' })
+      .then(function (r) { if (!r.ok) throw new Error(String(r.status)); return r.json(); })
+      .then(function (rows) {
+        items = (rows || []).map(function (x) {
+          return { v: Number(x.stars), text: x.review || '', ts: Date.parse(x.created_at) || 0 };
+        });
+        failed = false;
+      })
+      .catch(function () { items = []; failed = true; });
+  }
+
+  for (var v = 1; v <= 5; v++) {
+    (function (v) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.setAttribute('aria-label', v + '/5');
+      b.innerHTML = STAR;
+      b.addEventListener('click', function () {
+        if (mine || busy) return;
+        picked = v; paintPicks(); setBusy(); say('', '');
+      });
+      el.picks.appendChild(b);
+    })(v);
+  }
+
+  el.text.addEventListener('input', function () {
+    if (el.text.value.length > MAX) el.text.value = el.text.value.slice(0, MAX);
+    el.len.textContent = el.text.value.length + '/' + MAX;
+  });
+
+  el.sub.addEventListener('click', function () {
+    if (busy || loading || mine) return;
+    if (picked < 1) { say('err', 'pick'); return; }
+    if (Date.now() < coolUntil) { say('err', 'fail'); return; }
+    var text = el.text.value.replace(/\s+/g, ' ').trim().slice(0, MAX);
+    busy = true; setBusy(); say('', 'sending');
+    api('', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Prefer': 'return=minimal' },
+      body: JSON.stringify({ stars: picked, review: text ? text : null })
+    }).then(function (r) {
+      if (!r.ok) throw new Error(String(r.status));
+      return load();
+    }).then(function () {
+      busy = false;
+      mine = { v: picked, ts: Date.now() };
+      try { localStorage.setItem(MINE, JSON.stringify(mine)); } catch (e) {}
+      el.text.value = ''; el.len.textContent = '0/' + MAX;
+      render(); setBusy(); say('ok', 'thanks');
+    }).catch(function () {
+      busy = false; coolUntil = Date.now() + COOL;
+      setBusy(); say('err', 'fail');
+    });
+  });
+
+  window.__revRender = function () {
+    render(); setBusy();
+    if (lastMsg) { say(lastMsg.kind, lastMsg.key); }
+    else if (mine && !busy) { say('', 'mine'); }
+  };
+
+  try { mine = JSON.parse(localStorage.getItem(MINE) || 'null'); } catch (e) { mine = null; }
+  if (mine && mine.v) picked = Number(mine.v) || 0;
+  paintPicks(); render(); setBusy();
+  load().then(function () {
+    loading = false;
+    render(); setBusy();
+    if (mine) say('', 'mine');
+  });
+})();
+</script>
 
 </body>
 </html>
