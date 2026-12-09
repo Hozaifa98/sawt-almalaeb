@@ -1,0 +1,31 @@
+name: إبقاء مشروع التقييمات مستيقظاً
+
+# Supabase يوقف المشاريع المجانية بعد أسبوع بلا طلبات.
+# هذا الطلب اليومي يمنع التوقف، ولا يفشل أبداً حتى لا يرسل بريد إزعاج.
+on:
+  schedule:
+    - cron: '17 3 * * *'
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: supabase-keepalive
+  cancel-in-progress: false
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: طلب واحد خفيف إلى جدول التقييمات
+        run: |
+          url="https://vgaardvqvvdzenquccpl.supabase.co/rest/v1/ratings?select=stars&limit=1"
+          key="sb_publishable_BGp72SQiCxPh8flUJSRCPg_z0Za0Bxk"
+          code=$(curl -sS -o /dev/null -w '%{http_code}' --max-time 20 --retry 3 --retry-delay 5 \
+            -H "apikey: $key" -H "Authorization: Bearer $key" "$url" 2>/dev/null || echo "000")
+          echo "HTTP $code"
+          if [ "$code" != "200" ]; then
+            echo "::warning::keep-alive answered HTTP $code"
+          fi
+          exit 0
